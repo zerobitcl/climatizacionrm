@@ -1,0 +1,6 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch "^(auth|store|document)\.php$">
+  Require all denied
+</FilesMatch>

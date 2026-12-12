@@ -29,7 +29,7 @@ $nav = [['/#servicios', 'Servicios'], ['/#calculadora', 'Calculadora BTU'], ['/#
 <!-- Fuentes sin bloquear el render: carga como print y pasa a all -->
 <link rel="stylesheet" href="<?= $fonts ?>" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="<?= $fonts ?>"></noscript>
-<link rel="stylesheet" href="/assets/css/styles.css?v=1">
+<link rel="stylesheet" href="/assets/css/styles.css?v=3">
 <script type="application/ld+json"><?= schema_graph($page) ?></script>
 </head>
 <body>
@@ -49,6 +49,10 @@ $nav = [['/#servicios', 'Servicios'], ['/#calculadora', 'Calculadora BTU'], ['/#
       <img src="/assets/img/climatizacion-rm-isotipo.webp" width="36" height="36" alt="" decoding="async">
       <span>Climatización <b>RM</b></span>
     </a>
+    <p class="hdr-partner">
+      <img src="<?= e($PARTNER['logo']) ?>" width="36" height="36" alt="Logo de <?= e($PARTNER['name']) ?>" decoding="async">
+      <span>Ejecuta<b>Boreal Integrales SpA</b></span>
+    </p>
     <nav class="nav" aria-label="Principal">
       <?php foreach ($nav as $nv): ?><a href="<?= $nv[0] ?>"><?= $nv[1] ?></a><?php endforeach; ?>
     </nav>

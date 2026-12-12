@@ -54,6 +54,17 @@ $tabla = [
   </div>
 </section>
 
+<section class="ally" aria-labelledby="h-ally">
+  <div class="wrap ally__in">
+    <img src="<?= e($PARTNER['logo']) ?>" width="128" height="128" alt="Logo de <?= e($PARTNER['name']) ?>, empresa que ejecuta el servicio técnico" decoding="async">
+    <div>
+      <p class="label">EJECUCIÓN TÉCNICA</p>
+      <h2 id="h-ally">El trabajo en terreno lo hace <?= e($PARTNER['name']) ?></h2>
+      <p>Cada instalación, mantención y reparación de Climatización RM la ejecuta el equipo de <?= e($PARTNER['name']) ?>. Es la misma empresa que aparece en el registro de obras: vacío, prueba y puesta en marcha a cargo de quienes van a tu domicilio.</p>
+    </div>
+  </div>
+</section>
+
 <!-- 3. CALCULADORA -->
 <section class="sec sec--white" id="calculadora" aria-labelledby="h-calc">
   <div class="wrap">
@@ -146,7 +157,7 @@ $tabla = [
     <ol class="steps">
       <li><span class="mono step__n">01</span><h3>Diagnóstico</h3><p>Revisamos fotos o visitamos el sitio: metros de cañería, altura, desagüe y ubicación de la condensadora.</p></li>
       <li><span class="mono step__n">02</span><h3>Cotización cerrada sin sorpresas</h3><p>Precio final por escrito con materiales y mano de obra. Si aparece algo nuevo, se te consulta antes de ejecutar.</p></li>
-      <li><span class="mono step__n">03</span><h3>Instalación con vacío y prueba de estanqueidad</h3><p>Vacío con bomba y manómetro hasta valor objetivo, presurización con nitrógeno y puesta en marcha con medición.</p></li>
+      <li><span class="mono step__n">03</span><h3>Instalación con vacío y prueba de estanqueidad</h3><p><?= e($PARTNER['name']) ?> ejecuta el vacío con bomba y manómetro, la prueba de estanqueidad y la puesta en marcha con medición.</p></li>
       <li><span class="mono step__n">04</span><h3>Garantía escrita</h3><p>Entregamos boleta o factura y documento de garantía de <?= (int)$SITE['garantia_meses'] ?> meses sobre la instalación.</p></li>
     </ol>
   </div>
@@ -160,9 +171,9 @@ $tabla = [
         <p class="label">REGISTRO DE OBRAS</p>
         <h2 id="h-trab">Instalaciones reales, hechas por nuestro equipo técnico</h2>
       </div>
-      <p class="partner">
-        <img src="<?= e($PARTNER['logo']) ?>" width="56" height="56" alt="Logo de <?= e($PARTNER['name']) ?>" loading="lazy">
-        <span class="mono">Ejecución técnica<br><b><?= e($PARTNER['name']) ?></b></span>
+      <p class="partner partner--lg">
+        <img src="<?= e($PARTNER['logo']) ?>" width="96" height="96" alt="Logo de <?= e($PARTNER['name']) ?>" loading="lazy">
+        <span class="mono">Obras ejecutadas por<br><b><?= e($PARTNER['name']) ?></b></span>
       </p>
     </div>
     <ul class="gal">
@@ -213,7 +224,11 @@ $tabla = [
     <div>
       <p class="label label--inv">COTIZACIÓN</p>
       <h2 id="h-cot">Pide tu cotización cerrada</h2>
-      <p class="lead lead--inv">Déjanos tus datos o escríbenos directo. Si adjuntas fotos del lugar por WhatsApp, cotizamos el mismo día.</p>
+      <p class="lead lead--inv">Déjanos tus datos o escríbenos directo. Si adjuntas fotos del lugar por WhatsApp, cotizamos el mismo día. El servicio lo ejecuta <?= e($PARTNER['name']) ?>.</p>
+      <p class="partner partner--close">
+        <img src="<?= e($PARTNER['logo']) ?>" width="72" height="72" alt="Logo de <?= e($PARTNER['name']) ?>" loading="lazy">
+        <span class="mono">Ejecución técnica<br><b><?= e($PARTNER['name']) ?></b></span>
+      </p>
       <a class="btn btn--line btn--inv" href="<?= e(wa_url('Hola Climatización RM, quiero cotizar.')) ?>" rel="noopener"><?= icon('wa', 18) ?> Ir directo a WhatsApp</a>
       <p class="mono close__tel"><a href="tel:<?= e($SITE['tel']) ?>"><?= e($SITE['tel_display']) ?></a> · <?= e($SITE['horario_txt']) ?></p>
     </div>

@@ -36,6 +36,10 @@ $form_comuna = $slug;
     <p class="label">SERVICIO TÉCNICO · <?= e(strtoupper($n)) ?> · ZONA <?= e(strtoupper($c['zona'])) ?></p>
     <h1>Instalación y mantención de aire acondicionado en <?= e($n) ?></h1>
     <p class="lead">Split inverter, hidrolavado de turbina y carga de gas R32/R410A en <?= e($n) ?>, con llegada en <span class="mono"><?= e($c['tiempo']) ?></span> y precio cerrado por escrito.</p>
+    <p class="partner partner--page">
+      <img src="<?= e($PARTNER['logo']) ?>" width="72" height="72" alt="Logo de <?= e($PARTNER['name']) ?>">
+      <span class="mono">Ejecución técnica en <?= e($n) ?><br><b><?= e($PARTNER['name']) ?></b></span>
+    </p>
     <div class="cta-row">
       <a class="btn btn--cta" href="<?= e(wa_url("Hola Climatización RM, necesito servicio de aire acondicionado en $n.")) ?>" rel="noopener"><?= icon('wa', 18) ?> Cotizar en <?= e($n) ?></a>
       <a class="btn btn--line" href="/#calculadora">Calcular BTU <?= icon('arrow', 18) ?></a>

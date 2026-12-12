@@ -6,8 +6,8 @@
       <p class="ftr__brand"><?= e($SITE['brand']) ?></p>
       <p>Instalación, mantención y reparación de aire acondicionado en la Región Metropolitana de Santiago.</p>
       <p class="partner partner--ftr">
-        <img src="<?= e($PARTNER['logo']) ?>" width="56" height="56" alt="Logo de <?= e($PARTNER['name']) ?>" loading="lazy">
-        <span class="mono">Ejecución técnica<br><b><?= e($PARTNER['name']) ?></b><?php if ($PARTNER['rut'] !== ''): ?><br>RUT <?= e($PARTNER['rut']) ?><?php endif; ?></span>
+        <img src="<?= e($PARTNER['logo']) ?>" width="88" height="88" alt="Logo de <?= e($PARTNER['name']) ?>" loading="lazy">
+        <span class="mono">Ejecución técnica en terreno<br><b><?= e($PARTNER['name']) ?></b><?php if ($PARTNER['rut'] !== ''): ?><br>RUT <?= e($PARTNER['rut']) ?><?php endif; ?><br>Instalación, mantención y reparación</span>
       </p>
     </div>
     <div>
@@ -33,6 +33,6 @@
 <!-- Solo mobile (CSS). Azul estructural: el naranja queda para el CTA principal -->
 <a class="wafloat" href="<?= e(wa_url('Hola Climatización RM, quiero cotizar.')) ?>" rel="noopener" aria-label="Escribir por WhatsApp"><?= icon('wa', 26) ?></a>
 
-<script src="/assets/js/main.js?v=1" defer></script>
+<script src="/assets/js/main.js?v=2" defer></script>
 </body>
 </html>

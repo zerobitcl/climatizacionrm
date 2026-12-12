@@ -1,0 +1,10 @@
+<?php
+/**
+ * Copia este archivo como includes/config.local.php (no se sube a git).
+ * api2pdf_key: clave de https://portal.api2pdf.com
+ * cotizador_pin: PIN de acceso a /cotizador/
+ */
+return [
+    'api2pdf_key'    => '',
+    'cotizador_pin'  => '4821',
+];

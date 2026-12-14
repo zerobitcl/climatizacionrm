@@ -13,13 +13,13 @@ $sel = $form_comuna ?? '';
       <?php foreach ($COMUNAS as $slug => $c): ?>
         <option <?= $slug === $sel ? 'selected' : '' ?>><?= e($c['name']) ?></option>
       <?php endforeach; ?>
-      <option>Otra comuna RM</option>
+      <option <?= ($form_comuna ?? '') === 'otra' ? 'selected' : '' ?>>Otra comuna RM</option>
     </select>
   </div>
   <div class="field">
     <label for="f-servicio">Servicio</label>
     <select id="f-servicio" name="Servicio" required>
-      <?php foreach ($SERVICIOS as $s): ?><option><?= e($s['name']) ?></option><?php endforeach; ?>
+      <?php foreach ($SERVICIOS as $s): ?><option <?= ($form_servicio ?? '') === $s['id'] ? 'selected' : '' ?>><?= e($s['name']) ?></option><?php endforeach; ?>
     </select>
   </div>
   <div class="field">

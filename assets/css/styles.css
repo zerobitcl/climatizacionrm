@@ -261,3 +261,24 @@ td:last-child{white-space:normal}
   .hdr-partner{padding-left:.45rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Landing de búsqueda (/santiago): una sola decisión, sin menú */
+.camp-fields{display:grid;gap:.75rem;margin:0 0 1rem}
+@media (min-width:700px){.camp-fields{grid-template-columns:1fr 1fr;gap:1rem}}
+.eta{margin:0 0 1.15rem;max-width:46ch;font:400 .78rem/1.45 var(--f-mono);color:var(--steel)}
+.is-camp .hero h1{max-width:18ch;font-size:clamp(1.85rem,5.2vw,3.05rem)}
+.is-camp .hdr__cta{margin-left:auto;flex:none}
+.is-camp .ftr--camp{padding-top:1.5rem;padding-bottom:calc(5rem + env(safe-area-inset-bottom, 0px))}
+.ftr--camp .ftr__legal{margin-top:1rem}
+.camp-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;align-items:center;justify-content:center;gap:.55rem;min-height:56px;padding:0 1rem env(safe-area-inset-bottom, 0px);background:var(--hot);color:#fff;text-decoration:none;font:600 1rem var(--f-body)}
+.camp-bar:hover{background:#b83f15;color:#fff}
+.is-camp{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0px))}
+@media (max-width:699px){
+  .is-camp .hero .cta-row{flex-direction:column}
+  .is-camp .hero .cta-row .btn{width:100%}
+}
+@media (min-width:960px){
+  .camp-bar{display:none}
+  .is-camp{padding-bottom:0}
+  .is-camp .ftr--camp{padding-bottom:1.5rem}
+}

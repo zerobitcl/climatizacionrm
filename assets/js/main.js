@@ -47,6 +47,67 @@
     update();
   }
 
+  // Landing /santiago: el selector reescribe titular, llegada y WhatsApp.
+  // Los textos viven en data-* de cada <option> (una sola fuente, la del PHP).
+  const camp = document.querySelector('[data-camp]');
+  const campComuna = document.getElementById('camp-comuna');
+  const campServ = document.getElementById('camp-serv');
+  if (camp && campComuna && campServ) {
+    const h1 = document.getElementById('camp-h1');
+    const lead = document.getElementById('camp-lead');
+    const eta = document.getElementById('camp-eta');
+    const kicker = document.getElementById('camp-kicker');
+    const ctas = document.querySelectorAll('[data-cta]');
+    const was = document.querySelectorAll('a[data-wa]');
+    const formComuna = document.getElementById('f-comuna');
+    const formServ = document.getElementById('f-servicio');
+    const fill = (t, c) => (t || '').replaceAll('{place}', c.place || '').replaceAll('{reach}', c.reach || '');
+    const byFormName = (select, name) => [...select.options].find((o) => (o.dataset.formName || '') === name);
+
+    let lock = false;
+    const apply = () => {
+      const c = campComuna.selectedOptions[0].dataset;
+      const s = campServ.selectedOptions[0].dataset;
+      if (h1) h1.textContent = fill(s.h1, c);
+      if (lead) lead.textContent = fill(s.lead, c);
+      if (eta) eta.textContent = c.eta || '';
+      if (kicker) kicker.textContent = c.kicker || '';
+      ctas.forEach((el) => { el.textContent = c.ctaText || 'Cotizar por WhatsApp'; });
+      const msg = `Hola Climatización RM, vi el anuncio y necesito ${s.ask || 'un servicio de aire acondicionado'} en ${c.where || 'Santiago'}.`;
+      const href = `https://wa.me/${camp.dataset.waNum}?text=${encodeURIComponent(msg)}`;
+      was.forEach((a) => { a.href = href; });
+      if (h1) document.title = `${h1.textContent} | Climatización RM`;
+      lock = true;
+      if (formComuna) formComuna.value = c.formName || '';
+      if (formServ && s.formName) formServ.value = s.formName;
+      lock = false;
+      try {
+        const u = new URL(location.href);
+        if (campComuna.value) u.searchParams.set('comuna', campComuna.value);
+        else u.searchParams.delete('comuna');
+        if (campServ.value) u.searchParams.set('servicio', campServ.value);
+        else u.searchParams.delete('servicio');
+        history.replaceState(null, '', u);
+      } catch (err) { /* el anuncio igual convierte si el history API falla */ }
+    };
+
+    campComuna.addEventListener('change', apply);
+    campServ.addEventListener('change', apply);
+    if (formComuna) formComuna.addEventListener('change', () => {
+      if (lock) return;
+      const opt = byFormName(campComuna, formComuna.value);
+      if (opt) campComuna.value = opt.value;
+      apply();
+    });
+    if (formServ) formServ.addEventListener('change', () => {
+      if (lock) return;
+      const opt = byFormName(campServ, formServ.value);
+      if (opt) campServ.value = opt.value;
+      apply();
+    });
+    apply();
+  }
+
   // Formulario: abre WhatsApp con los datos; sin JS cae al mailto del action.
   const form = document.getElementById('form-cotizar');
   if (form) {

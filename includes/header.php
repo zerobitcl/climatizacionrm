@@ -10,6 +10,7 @@ $nav = [['/#servicios', 'Servicios'], ['/#calculadora', 'Calculadora BTU'], ['/#
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($page['title']) ?></title>
 <meta name="description" content="<?= e($page['description']) ?>">
+<?php if (!empty($page['robots'])): ?><meta name="robots" content="<?= e($page['robots']) ?>"><?php endif; ?>
 <link rel="canonical" href="<?= e($canonical) ?>">
 <meta name="theme-color" content="#0E3A5D">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -29,10 +30,10 @@ $nav = [['/#servicios', 'Servicios'], ['/#calculadora', 'Calculadora BTU'], ['/#
 <!-- Fuentes sin bloquear el render: carga como print y pasa a all -->
 <link rel="stylesheet" href="<?= $fonts ?>" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="<?= $fonts ?>"></noscript>
-<link rel="stylesheet" href="/assets/css/styles.css?v=3">
+<link rel="stylesheet" href="/assets/css/styles.css?v=4">
 <script type="application/ld+json"><?= schema_graph($page) ?></script>
 </head>
-<body>
+<body<?= !empty($page['campaign']) ? ' class="is-camp"' : '' ?>>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 <div class="topbar">
@@ -45,7 +46,7 @@ $nav = [['/#servicios', 'Servicios'], ['/#calculadora', 'Calculadora BTU'], ['/#
 
 <header class="hdr">
   <div class="wrap hdr__in">
-    <a class="brand" href="/" aria-label="<?= e($SITE['brand']) ?>, inicio">
+    <a class="brand" href="<?= !empty($page['campaign']) ? e($page['canonical']) : '/' ?>" aria-label="<?= e($SITE['brand']) ?><?= !empty($page['campaign']) ? '' : ', inicio' ?>">
       <img src="/assets/img/climatizacion-rm-isotipo.webp" width="36" height="36" alt="" decoding="async">
       <span>Climatización <b>RM</b></span>
     </a>
@@ -53,6 +54,9 @@ $nav = [['/#servicios', 'Servicios'], ['/#calculadora', 'Calculadora BTU'], ['/#
       <img src="<?= e($PARTNER['logo']) ?>" width="36" height="36" alt="Logo de <?= e($PARTNER['name']) ?>" decoding="async">
       <span>Ejecuta<b>Boreal Integrales SpA</b></span>
     </p>
+    <?php if (!empty($page['campaign'])): ?>
+    <a class="btn btn--cta hdr__cta" data-wa href="<?= e($page['wa']) ?>">WhatsApp</a>
+    <?php else: ?>
     <nav class="nav" aria-label="Principal">
       <?php foreach ($nav as $nv): ?><a href="<?= $nv[0] ?>"><?= $nv[1] ?></a><?php endforeach; ?>
     </nav>
@@ -64,6 +68,7 @@ $nav = [['/#servicios', 'Servicios'], ['/#calculadora', 'Calculadora BTU'], ['/#
         <?php foreach ($nav as $nv): ?><a href="<?= $nv[0] ?>"><?= $nv[1] ?></a><?php endforeach; ?>
       </nav>
     </details>
+    <?php endif; ?>
   </div>
 </header>
 

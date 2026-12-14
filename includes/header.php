@@ -6,6 +6,13 @@ $nav = [['/#servicios', 'Servicios'], ['/#calculadora', 'Calculadora BTU'], ['/#
 ?><!DOCTYPE html>
 <html lang="es-CL">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WKVMG7PC');</script>
+<!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($page['title']) ?></title>
@@ -34,6 +41,10 @@ $nav = [['/#servicios', 'Servicios'], ['/#calculadora', 'Calculadora BTU'], ['/#
 <script type="application/ld+json"><?= schema_graph($page) ?></script>
 </head>
 <body<?= !empty($page['campaign']) ? ' class="is-camp"' : '' ?>>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WKVMG7PC"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 <div class="topbar">

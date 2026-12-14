@@ -177,7 +177,7 @@ include __DIR__ . '/includes/header.php';
 
       <p class="eta" id="camp-eta" aria-live="polite"><?= e($loc['eta']) ?></p>
       <div class="cta-row">
-        <a class="btn btn--cta" data-wa href="<?= e($page['wa']) ?>" rel="noopener"><?= icon('wa', 18) ?> <span data-cta><?= e($loc['cta']) ?></span></a>
+        <a class="btn btn--wa" data-wa href="<?= e($page['wa']) ?>" rel="noopener"><?= icon('wa', 18) ?> <span data-cta><?= e($loc['cta']) ?></span></a>
         <a class="btn btn--line" href="tel:<?= e($SITE['tel']) ?>"><?= icon('phone', 18) ?> Llamar <?= e($SITE['tel_display']) ?></a>
       </div>
       <dl class="metrics">

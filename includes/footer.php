@@ -10,7 +10,7 @@
     <p class="mono ftr__legal">© <?= date('Y') ?> <?= e($SITE['brand']) ?> · <a href="tel:<?= e($SITE['tel']) ?>"><?= e($SITE['tel_display']) ?></a> · <?= e($SITE['horario_txt']) ?></p>
   </div>
 </footer>
-<a class="camp-bar" data-wa href="<?= e($page['wa']) ?>"><?= icon('wa', 20) ?> <span data-cta><?= e($page['cta']) ?></span></a>
+<a class="camp-bar" data-wa href="<?= e($page['wa']) ?>"><?= icon('wa', 22) ?> <span data-cta><?= e($page['cta']) ?></span></a>
 <?php else: ?>
 <footer class="ftr">
   <div class="wrap ftr__in">
